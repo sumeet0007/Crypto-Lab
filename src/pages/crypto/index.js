@@ -15,32 +15,46 @@ export default function Index() {
   const [search, setSearch] = useState('');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [retryKey, setRetryKey] = useState(0);
 
   useEffect(() => {
+    let isMounted = true;
+
     const fetchCryptos = async () => {
       try {
         const currentTime = Date.now();
 
         // Check if cache is valid
         if (cache && (currentTime - cacheTimestamp < CACHE_DURATION)) {
-          setCryptos(cache);
-          setFilteredCryptos(cache);
+          if (isMounted) {
+            setCryptos(cache);
+            setFilteredCryptos(cache);
+            setError(null);
+          }
         } else {
           const response = await axios.get('/api/crypto');
           const data = response.data;
+          if (!Array.isArray(data)) {
+            throw new Error('The cryptocurrency provider returned an unexpected response.');
+          }
 
           // Update cache
           cache = data;
           cacheTimestamp = currentTime;
 
-          setCryptos(data);
-          setFilteredCryptos(data);
+          if (isMounted) {
+            setCryptos(data);
+            setFilteredCryptos(data);
+            setError(null);
+          }
         }
       } catch (error) {
         console.error('Error fetching cryptos:', error.message);
-        setError('Failed to fetch cryptocurrencies');
+        if (isMounted) {
+          setError(error.response?.data?.error || error.message || 'Failed to fetch cryptocurrencies.');
+        }
       } finally {
-        setLoading(false);
+        if (isMounted) setLoading(false);
       }
     };
 
@@ -51,9 +65,10 @@ export default function Index() {
     }, 30000); // Update every 30 seconds
 
     return () => {
+      isMounted = false;
       clearInterval(interval);
     };
-  }, []);
+  }, [retryKey]);
 
   const handleSearch = (event) => {
     setSearch(event.target.value);
@@ -82,7 +97,17 @@ export default function Index() {
 
       <main>
         {loading && <p>Loading...</p>}
-        {error && <p>Error: {error}</p>}
+        {error && (
+          <div role="alert">
+            <p>Error: {error}</p>
+            <button type="button" onClick={() => {
+              setLoading(true);
+              setRetryKey((key) => key + 1);
+            }}>
+              Try again
+            </button>
+          </div>
+        )}
         {filteredCryptos.length > 0 && (
           <div>
             <h2>Cryptocurrencies</h2>

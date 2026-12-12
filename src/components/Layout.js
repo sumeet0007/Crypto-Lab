@@ -7,13 +7,8 @@ export default function Layout({ children }) {
   return (
     <div>
       <Header />
-      <main>{children}</main>
+      {children}
       <Footer />
-      <style>{`
-        main {
-          padding: 1rem;
-        }
-      `}</style>
     </div>
   );
 }

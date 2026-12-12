@@ -1,115 +1,167 @@
-.navbar {
-  background-color: #282c34;
-  color: #ffffff;
-  padding: 20px !important;
-  text-align: center;
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: #282c34;
   border-bottom: 5px solid #61dafb;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0 20px;
-}
-
-.logo a {
-  color: #61dafb;
-  font-size: 1.5em;
-  text-decoration: none;
-  font-weight: bold;
-}
-
-.navLinks {
-  list-style: none;
-  display: flex;
-  margin: 0;
   padding: 0;
 }
 
+.navbar {
+  max-width: 1240px;
+  height: 72px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #ffffff;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #ffffff;
+  font-size: 1.05rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.logoMark {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border: 1px solid rgba(97, 218, 251, 0.65);
+  border-radius: 9px;
+  background: rgba(97, 218, 251, 0.12);
+  color: #61dafb;
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+}
+
+.navLinks {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
 .navLinks li {
-  margin: 0 15px;.navbar {
-    background-color: #282c34;
-    color: #ffffff;
-    padding: 20px !important;
-    text-align: center;
-    border-bottom: 5px solid #61dafb;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0 20px;
-  }
-  
-  .logo a {
-    color: #61dafb;
-    font-size: 1.5em;
-    text-decoration: none;
-    font-weight: bold;
-  }
-  
-  .navLinks {
-    list-style: none;
-    display: flex;
-    margin: 0;
-    padding: 0;
-  }
-  
-  .navLinks li {
-    margin: 0 15px;
-  }
-  
-  .navLinks a {
-    color: #ffffff;
-    text-decoration: none;
-    font-size: 1em;
-    transition: color 0.3s;
-  }
-  
-  .navLinks a:hover {
-    color: #61dafb;
-  }
-  
-  @media (max-width: 768px) {
-    .navbar {
-      flex-direction: column;
-    }
-  
-    .navLinks {
-      flex-direction: column;
-      margin-top: 10px;
-    }
-  
-    .navLinks li {
-      margin: 10px 0;
-    }
-  }
-  
+  margin: 0;
 }
 
 .navLinks a {
-  color: #ffffff;
+  display: block;
+  padding: 10px 12px;
+  border-radius: 6px;
+  color: #e2e8f0;
+  font-size: 0.92rem;
+  font-weight: 650;
   text-decoration: none;
-  font-size: 1em;
-  transition: color 0.3s;
+  transition: background-color 160ms ease, color 160ms ease;
 }
 
-.navLinks a:hover {
+.navLinks a:hover,
+.navLinks a:focus-visible {
+  background: rgba(97, 218, 251, 0.1);
   color: #61dafb;
+  outline: none;
 }
 
 .active a {
+  background: rgba(97, 218, 251, 0.12);
   color: #61dafb;
-  font-weight: bold;
+}
+
+.menuButton {
+  display: none;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(97, 218, 251, 0.4);
+  border-radius: 10px;
+  background: transparent;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.menuIcon,
+.menuIconOpen {
+  width: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.menuIcon span,
+.menuIconOpen span {
+  width: 100%;
+  height: 2px;
+  border-radius: 2px;
+  background: #ffffff;
+  transition: transform 160ms ease, opacity 160ms ease;
+}
+
+.menuIconOpen span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.menuIconOpen span:nth-child(2) {
+  opacity: 0;
+}
+
+.menuIconOpen span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 @media (max-width: 768px) {
   .navbar {
-    flex-direction: column;
+    height: 64px;
+    padding: 0 16px;
+  }
+
+  .menuButton {
+    display: flex;
   }
 
   .navLinks {
+    position: absolute;
+    top: 64px;
+    left: 12px;
+    right: 12px;
+    display: none;
     flex-direction: column;
-    margin-top: 10px;
+    align-items: stretch;
+    gap: 2px;
+    padding: 10px;
+    border: 1px solid rgba(97, 218, 251, 0.35);
+    border-radius: 8px;
+    background: #282c34;
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.24);
   }
 
-  .navLinks li {
-    margin: 10px 0;
+  .navLinksOpen {
+    display: flex;
+  }
+
+  .navLinks a {
+    padding: 12px 14px;
   }
 }

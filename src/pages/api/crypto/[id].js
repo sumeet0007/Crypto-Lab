@@ -3,13 +3,16 @@
 import axios from 'axios';
 
 export default async function handler(req, res) {
-  const { id } = req.query;
+  const { id, days = '30' } = req.query;
+  const allowedDays = ['1', '7', '30', '365'];
+  const requestedDays = Array.isArray(days) ? days[0] : days;
+  const chartDays = allowedDays.includes(requestedDays) ? requestedDays : '30';
 
   try {
     const response = await axios.get(`https://api.coingecko.com/api/v3/coins/${id}/market_chart`, {
       params: {
         vs_currency: 'usd',
-        days: '30', // last 30 days of data
+        days: chartDays,
         localization: false
       }
     });

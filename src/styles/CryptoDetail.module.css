@@ -1,52 +1,340 @@
-.container {
+.page {
+  min-height: calc(100vh - 72px);
+  padding: 28px max(24px, calc((100% - 1240px) / 2));
+  background: #f8fafc;
+  color: #0f172a;
+  text-align: left;
+}
+
+.breadcrumb {
   display: flex;
-  flex-direction: row;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 18px;
+  color: #94a3b8;
+  font-size: 0.82rem;
+}
+
+.breadcrumb a {
+  color: #64748b;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.breadcrumb a:hover {
+  color: #2563eb;
+}
+
+.assetHeader {
+  display: flex;
+  align-items: center;
   justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.assetIdentity {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.assetImage,
+.assetPlaceholder {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+}
+
+.assetImage {
+  object-fit: contain;
+  background: #ffffff;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.1);
+}
+
+.assetPlaceholder {
+  display: grid;
+  place-items: center;
+  background: #dbeafe;
+  color: #2563eb;
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.assetName,
+.assetSymbol,
+.price,
+.change {
+  margin: 0;
+}
+
+.assetName {
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+
+.assetSymbol {
+  margin-top: 4px;
+  color: #64748b;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.assetPrice {
+  text-align: right;
+}
+
+.price {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.change {
+  margin-top: 5px;
+  font-size: 0.86rem;
+  font-weight: 800;
+}
+
+.positive {
+  color: #059669;
+}
+
+.negative {
+  color: #dc2626;
+}
+
+.metricGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.metricCard {
+  min-height: 86px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+}
+
+.metricCard span {
+  color: #64748b;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.metricCard strong {
+  font-size: 1.02rem;
+}
+
+.dashboardGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(260px, 0.75fr);
+  gap: 12px;
+}
+
+.chartCard,
+.detailsCard {
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+}
+
+.chartCard {
+  min-width: 0;
   padding: 20px;
 }
 
-.chartWrapper {
-  flex: 1;
-  margin-right: 20px;
-}
-
-.detailsContainer {
-  flex: 1;
-}
-
-.cryptoDetails {
+.chartHeader {
   display: flex;
-  flex-direction: column;
-  gap: 10px;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 12px;
 }
 
-.cryptoDetails h2 {
-  margin-bottom: 10px;
+.sectionLabel {
+  color: #64748b;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
 }
 
-.cryptoDetails p {
-  margin: 5px 0;
+.chartHeader h1 {
+  margin: 4px 0 0;
+  font-size: 1.12rem;
 }
 
-.cryptoDetails {
-  margin: 20px 0;
-  border-collapse: collapse;
-  width: 100%;
+.rangeTabs {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid #e2e8f0;
+  border-radius: 9px;
+  background: #f8fafc;
 }
 
-.cryptoDetails th,
-.cryptoDetails td {
-  border: 1px solid #ddd;
-  padding: 8px;
-  width: 1%;
+.rangeTabs button {
+  min-width: 42px;
+  height: 32px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #64748b;
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
 }
 
-.cryptoDetails th {
-  padding-top: 12px;
-  padding-bottom: 12px;
+.rangeTabs button:hover,
+.rangeTabs button:focus-visible {
+  color: #2563eb;
+  outline: 2px solid #bfdbfe;
+}
+
+.rangeActive {
+  background: #ffffff !important;
+  color: #2563eb !important;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+}
+
+.chartArea {
+  position: relative;
+  height: 360px;
+}
+
+.chartStatus {
+  height: 360px;
+  display: grid;
+  place-items: center;
+  color: #64748b;
+  font-size: 0.9rem;
+}
+
+.detailsCard {
+  padding: 20px;
+}
+
+.detailsCard h2 {
+  margin: 0 0 10px;
+  font-size: 1rem;
+}
+
+.detailsCard dl {
+  margin: 0;
+}
+
+.detailsCard dl div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 0;
+  border-bottom: 1px solid #edf2f7;
+}
+
+.detailsCard dl div:last-child {
+  border-bottom: 0;
+}
+
+.detailsCard dt {
+  color: #64748b;
+  font-size: 0.82rem;
+}
+
+.detailsCard dd {
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-align: right;
+}
+
+.errorBanner,
+.loadingPanel {
+  margin-bottom: 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+}
+
+.errorBanner {
+  border: 1px solid #fecaca;
+  background: #fef2f2;
+  color: #b91c1c;
+  font-size: 0.86rem;
+}
+
+.loadingPanel {
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #64748b;
   text-align: center;
-  background-color: #61dafb;
-  color: white;
-  width: 1%;
 }
 
+@media (max-width: 960px) {
+  .metricGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dashboardGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .page {
+    padding: 20px 16px;
+  }
+
+  .assetHeader {
+    align-items: flex-start;
+  }
+
+  .assetImage,
+  .assetPlaceholder {
+    width: 48px;
+    height: 48px;
+  }
+
+  .assetName {
+    font-size: 1.05rem;
+  }
+
+  .price {
+    font-size: 1.35rem;
+  }
+
+  .metricGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .metricCard {
+    min-height: 78px;
+  }
+
+  .chartHeader {
+    flex-direction: column;
+  }
+
+  .rangeTabs {
+    width: 100%;
+  }
+
+  .rangeTabs button {
+    flex: 1;
+  }
+
+  .chartArea,
+  .chartStatus {
+    height: 280px;
+  }
+}
